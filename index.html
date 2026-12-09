@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Toolora offers free online calculators, PDF utilities, image tools, text tools and unit converters. No signup required.">
+<meta name="theme-color" content="#101827">
+<title>Toolora - Free Online Tools & Calculators</title>
+<link rel="canonical" href="https://toolora.pages.dev/">
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--text:#172033;--muted:#64748b;--blue:#2563eb;--line:#e2e8f0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:#101827;color:white;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:800;color:white;text-decoration:none}
+.logo span{color:#38bdf8}
+nav a{color:#dbeafe;text-decoration:none;margin:0 9px;font-size:14px}
+button,.btn{border:0;background:var(--blue);color:white;padding:11px 17px;border-radius:9px;cursor:pointer;font-weight:bold}
+button:hover{opacity:.87}
+.hero{text-align:center;padding:65px 15px 45px;background:linear-gradient(135deg,#101827,#1e40af);color:white}
+.hero h1{font-size:clamp(30px,5vw,48px);margin:0 0 15px}
+.hero p{color:#dbeafe;font-size:17px}
+.search{width:min(570px,95%);padding:16px;border:0;border-radius:10px;font-size:16px;margin-top:17px}
+.container{max-width:1150px;margin:auto;padding:30px 18px}
+.section-title{margin:15px 0 20px;font-size:25px}
+.categories,.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}
+.card{background:var(--card);padding:21px;border:1px solid var(--line);border-radius:14px;cursor:pointer;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:var(--blue)}
+.card .emoji{font-size:29px}
+.card h3{margin:12px 0 7px}
+.card p{color:var(--muted);font-size:14px;line-height:1.5}
+.tool-area{background:white;border:1px solid var(--line);border-radius:15px;padding:25px;margin:25px 0;display:none}
+.tool-area.active{display:block}
+.tool-area input,.tool-area select,.tool-area textarea{width:100%;padding:12px;margin:8px 0 15px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
+.tool-area label{font-weight:bold;font-size:14px}
+.result{padding:15px;background:#eff6ff;border-radius:9px;margin:15px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.secondary{background:#475569}
+.ad-space{margin:25px 0;padding:22px;border:1px dashed #cbd5e1;text-align:center;color:#94a3b8;border-radius:10px;min-height:75px}
+footer{background:#101827;color:#dbeafe;padding:35px 5%;text-align:center}
+footer a{color:#93c5fd;margin:8px;display:inline-block}
+.hidden{display:none}
+#qrcode{margin-top:15px}
+@media(max-width:600px){nav{width:100%;display:flex;flex-wrap:wrap;gap:10px}nav a{margin:0}header{padding:15px}.hero{padding:48px 12px}}
+</style>
+</head>
+<body>
+
+<header>
+<a class="logo" href="#" onclick="home()">Tool<span>ora</span></a>
+<nav>
+<a href="#" onclick="home()">Home</a>
+<a href="#alltools">All Tools</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Free Online Tools for Everyday Life</h1>
+<p>Smart calculators and useful tools. Simple, fast and free.</p>
+<input class="search" id="search" placeholder="Search for a tool..." oninput="filterTools()">
+</section>
+
+<main class="container">
+<div class="ad-space">Advertisement space</div>
+
+<h2 class="section-title">Popular Tools</h2>
+<div class="categories">
+<div class="card" onclick="openTool('age')"><div class="emoji">🎂</div><h3>Age Calculator</h3><p>Calculate your age in years, months and days.</p></div>
+<div class="card" onclick="openTool('percentage')"><div class="emoji">📊</div><h3>Percentage Calculator</h3><p>Calculate percentages quickly.</p></div>
+<div class="card" onclick="openTool('gst')"><div class="emoji">💰</div><h3>GST Calculator</h3><p>Calculate GST amounts.</p></div>
+<div class="card" onclick="openTool('emi')"><div class="emoji">🏦</div><h3>EMI Calculator</h3><p>Calculate monthly loan payments.</p></div>
+</div>
+
+<div id="toolArea" class="tool-area">
+<div class="actions" style="justify-content:space-between">
+<h2 id="toolTitle">Tool</h2>
+<button class="secondary" onclick="home()">Back</button>
+</div>
+<div id="toolContent"></div>
+<div id="result"></div>
+</div>
+
+<div class="ad-space">Advertisement space</div>
+
+<h2 class="section-title" id="alltools">Explore All 20 Free Tools</h2>
+<div class="tools" id="toolGrid"></div>
+
+<section id="about" style="margin-top:55px">
+<h2>About Toolora</h2>
+<p>Toolora is a free online utility platform offering useful calculators, image tools, PDF utilities, text tools and converters. Our goal is to make everyday digital tasks easier.</p>
+</section>
+
+<section id="contact" style="margin-top:35px">
+<h2>Contact Us</h2>
+<p>For feedback or questions, contact the website owner through your published contact email.</p>
+</section>
+</main>
+
+<footer>
+<h2>Toolora</h2>
+<p>Every Tool You Need, In One Place.</p>
+<a href="#about">About Us</a>
+<a href="privacy.html">Privacy Policy</a>
+<a href="terms.html">Terms</a>
+<a href="#contact">Contact</a>
+<p>© <span id="year"></span> Toolora. All rights reserved.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+const tools=[
+['age','🎂','Age Calculator','Calculate your age'],
+['percentage','📊','Percentage Calculator','Find percentage values'],
+['gst','💰','GST Calculator','Calculate GST amounts'],
+['emi','🏦','EMI Calculator','Calculate loan EMI'],
+['word','📝','Word Counter','Count words and characters'],
+['character','🔤','Character Counter','Count text characters'],
+['case','🔠','Case Converter','Change text case'],
+['spaces','🧹','Remove Extra Spaces','Clean up your text'],
+['slug','🔗','Text to Slug','Create URL-friendly text'],
+['qr','📱','QR Code Generator','Create QR codes'],
+['resize','🖼️','Image Resizer','Resize your images'],
+['compress','📦','Image Compressor','Compress images'],
+['jpgpng','🌄','JPG to PNG','Convert image formats'],
+['pngjpg','🌅','PNG to JPG','Convert image formats'],
+['merge','📑','PDF Merger','Merge PDF documents'],
+['split','✂️','PDF Splitter','Extract PDF pages'],
+['pdfimage','📄','PDF to Image','Convert PDF pages to PNG'],
+['imagepdf','📚','Image to PDF','Create PDF from images'],
+['length','📏','Length Converter','Convert length units'],
+['temperature','🌡️','Temperature Converter','Convert temperatures']
+];
+
+const grid=document.getElementById('toolGrid');
+tools.forEach(t=>{
+const el=document.createElement('div');
+el.className='card tool-card';
+el.dataset.name=(t[2]+' '+t[3]).toLowerCase();
+el.innerHTML=`<div class="emoji">${t[1]}</div><h3>${t[2]}</h3><p>${t[3]}</p>`;
+el.onclick=()=>openTool(t[0]);
+grid.appendChild(el);
+});
+
+function filterTools(){
+const q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.tool-card').forEach(c=>{
+c.style.display=c.dataset.name.includes(q)?'':'none';
+});
+document.getElementById('alltools').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function home(){
+document.getElementById('toolArea').classList.remove('active');
+document.querySelector('.hero').scrollIntoView({behavior:'smooth'});
+}
+function field(label,id,type='number',placeholder='Enter value'){
+return `<label>${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}">`;
+}
+function output(s){
+document.getElementById('result').innerHTML=`<div class="result">${s}</div>`;
+}
+function val(id){return Number(document.getElementById(id).value)}
+function downloadBlob(blob,name){
+const a=document.createElement('a');
+a.href=URL.createObjectURL(blob);a.download=name;a.click();
+setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function fileField(label,id,multiple=false){
+return `<label>${label}</label><input id="${id}" type="file" ${multiple?'multiple':''}>`;
+}
+
+function openTool(id){
+const area=document.getElementById('toolArea');
+const t=tools.find(x=>x[0]===id);
+if(!t)return;
+area.classList.add('active');
+document.getElementById('toolTitle').textContent=t[2];
+document.getElementById('result').innerHTML='';
+let html='';
+const btn=(label,fn)=>`<button onclick="${fn}">${label}</button>`;
+switch(id){
+case 'age':
+html=field('Date of birth','dob','date')+btn('Calculate Age','calcAge()');break;
+case 'percentage':
+html=field('Percentage (%)','p')+field('Number','n')+btn('Calculate','calcPercent()');break;
+case 'gst':
+html=field('Amount','amount')+field('GST rate (%)','rate')+btn('Calculate GST','calcGST()');break;
+case 'emi':
+html=field('Loan amount','loan')+field('Annual interest rate (%)','interest')+field('Duration (years)','months')+btn('Calculate EMI','calcEMI()');break;
+case 'word':case 'character':
+html=`<label>Enter your text</label><textarea id="txt" rows="6" placeholder="Type or paste your text here"></textarea>`+btn('Count','countText()');break;
+case 'case':
+html=`<textarea id="txt" rows="5" placeholder="Enter text"></textarea><div class="actions"><button onclick="convertCase('upper')">UPPERCASE</button><button onclick="convertCase('lower')">lowercase</button><button onclick="convertCase('title')">Title Case</button></div>`;break;
+case 'spaces':
+html=`<textarea id="txt" rows="5" placeholder="Enter text"></textarea>`+btn('Remove extra spaces','cleanSpaces()');break;
+case 'slug':
+html=`<textarea id="txt" rows="4" placeholder="Enter a title"></textarea>`+btn('Create slug','makeSlug()');break;
+case 'qr':
+html=field('Enter text or URL','qrtext','text','https://example.com')+btn('Generate QR','makeQR()')+'<div id="qrcode"></div>';break;
+case 'resize':case 'compress':case 'jpgpng':case 'pngjpg':
+html=fileField('Choose image','imgfile')+
+(id==='resize'?field('Width in pixels','width'): '')+
+(id==='compress'?field('Quality (1-100)','quality'): '')+
+btn('Process Image','processImage()');break;
+case 'merge':
+html=fileField('Choose PDF files (at least 2)','pdffiles',true)+btn('Merge PDFs','mergePDF()');break;
+case 'split':
+html=fileField('Choose PDF','pdffile')+field('Page number to extract','page')+btn('Extract page','splitPDF()');break;
+case 'pdfimage':
+html=fileField('Choose PDF','pdffile')+btn('Convert PDF pages','pdfToImage()');break;
+case 'imagepdf':
+html=fileField('Choose images','imgfiles',true)+btn('Create PDF','imagesToPDF()');break;
+case 'length':
+html=field('Value','value')+`<label>Convert from</label><select id="from"><option value="m">Meters</option><option value="km">Kilometers</option><option value="cm">Centimeters</option><option value="mi">Miles</option><option value="ft">Feet</option></select><label>Convert to</label><select id="to"><option value="km">Kilometers</option><option value="m">Meters</option><option value="cm">Centimeters</option><option value="mi">Miles</option><option value="ft">Feet</option></select>`+btn('Convert','convertLength()');break;
+case 'temperature':
+html=field('Temperature','temp')+`<label>From</label><select id="tf"><option value="C">Celsius</option><option value="F">Fahrenheit</option><option value="K">Kelvin</option></select><label>To</label><select id="tt"><option value="F">Fahrenheit</option><option value="C">Celsius</option><option value="K">Kelvin</option></select>`+btn('Convert','convertTemp()');break;
+}
+document.getElementById('toolContent').innerHTML=html;
+area.scrollIntoView({behavior:'smooth',block:'start'});
+location.hash=id;
+}
+
+function calcAge(){
+const d=new Date(document.getElementById('dob').value),now=new Date();
+if(!document.getElementById('dob').value||d>now)return output('Enter a valid date of birth.');
+let y=now.getFullYear()-d.getFullYear(),m=now.getMonth()-d.getMonth(),day=now.getDate()-d.getDate();
+if(day<0){m--;day+=new Date(now.getFullYear(),now.getMonth(),0).getDate();}
+if(m<0){y--;m+=12;}
+output(`Your age: ${y} years, ${m} months and ${day} days.`);
+}
+function calcPercent(){
+let p=val('p'),n=val('n');
+output(Number.isFinite(p*n/100)?`${p}% of ${n} = ${(p*n/100).toFixed(2)}`:'Enter valid values.');
+}
+function calcGST(){
+let a=val('amount'),r=val('rate');
+if(a<0||r<0)return output('Enter positive values.');
+let g=a*r/100;output(`GST: ${g.toFixed(2)}\nTotal amount: ${(a+g).toFixed(2)}`);
+}
+function calcEMI(){
+let p=val('loan'),r=val('interest')/1200,n=val('months')*12;
+if(p<=0||n<=0||r<0)return output('Enter valid loan details.');
+let emi=r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+output(`Monthly EMI: ${emi.toFixed(2)}\nTotal payment: ${(emi*n).toFixed(2)}\nTotal interest: ${(emi*n-p).toFixed(2)}`);
+}
+function countText(){
+let s=document.getElementById('txt').value;
+let words=s.trim()?s.trim().split(/\s+/).length:0;
+output(`Words: ${words}\nCharacters: ${s.length}\nCharacters without spaces: ${s.replace(/\s/g,'').length}`);
+}
+function convertCase(type){
+let s=document.getElementById('txt').value;
+if(type==='upper')s=s.toUpperCase();
+if(type==='lower')s=s.toLowerCase();
+if(type==='title')s=s.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+document.getElementById('txt').value=s;
+output('Text converted successfully.');
+}
+function cleanSpaces(){
+let el=document.getElementById('txt');
+el.value=el.value.trim().replace(/[ \t]+/g,' ').replace(/ *\n */g,'\n');
+output('Extra spaces removed.');
+}
+function makeSlug(){
+let s=document.getElementById('txt').value.toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+output(s);
+}
+function makeQR(){
+let q=document.getElementById('qrtext').value;
+if(!q)return output('Enter text or a URL.');
+let box=document.getElementById('qrcode');box.innerHTML='';
+new QRCode(box,{text:q,width:200,height:200});
+}
+async function processImage(){
+const f=document.getElementById('imgfile').files[0];if(!f)return output('Choose an image.');
+const img=new Image();img.src=URL.createObjectURL(f);
+await img.decode();
+let w=img.width,h=img.height;
+if(document.getElementById('width')){w=val('width');if(w<=0)return output('Enter a valid width.');h=Math.round(img.height*w/img.width);}
+let c=document.createElement('canvas');c.width=w;c.height=h;
+c.getContext('2d').drawImage(img,0,0,w,h);
+let type='image/png',quality=.85;
+if(location.hash==='#compress'){type='image/jpeg';quality=Math.min(100,Math.max(1,val('quality')||80))/100;}
+if(location.hash==='#jpgpng')type='image/png';
+if(location.hash==='#pngjpg'||location.hash==='#compress')type='image/jpeg';
+c.toBlob(b=>{if(b)downloadBlob(b,'toolora-image.'+(type==='image/png'?'png':'jpg'));},type,quality);
+}
+async function mergePDF(){
+const fs=[...document.getElementById('pdffiles').files];
+if(fs.length<2)return output('Choose at least two PDF files.');
+try{
+const merged=await PDFLib.PDFDocument.create();
+for(const f of fs){
+const pdf=await PDFLib.PDFDocument.load(await f.arrayBuffer());
+const pages=await merged.copyPages(pdf,pdf.getPageIndices());
+pages.forEach(p=>merged.addPage(p));
+}
+downloadBlob(new Blob([await merged.save()],{type:'application/pdf'}),'merged.pdf');
+}catch(e){output('Unable to merge these PDFs. Check that they are valid and not password protected.');}
+}
+async function splitPDF(){
+const f=document.getElementById('pdffile').files[0],page=val('page');
+if(!f||page<1)return output('Choose a PDF and a valid page number.');
+try{
+const src=await PDFLib.PDFDocument.load(await f.arrayBuffer());
+if(page>src.getPageCount())return output('Page number exceeds the PDF page count.');
+const dst=await PDFLib.PDFDocument.create();
+const [p]=await dst.copyPages(src,[page-1]);dst.addPage(p);
+downloadBlob(new Blob([await dst.save()],{type:'application/pdf'}),'page-'+page+'.pdf');
+}catch(e){output('Unable to process this PDF.');}
+}
+async function pdfToImage(){
+const f=document.getElementById('pdffile').files[0];if(!f)return output('Choose a PDF.');
+try{
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
+for(let i=1;i<=pdf.numPages;i++){
+const page=await pdf.getPage(i),viewport=page.getViewport({scale:1.5});
+const c=document.createElement('canvas');c.width=viewport.width;c.height=viewport.height;
+await page.render({canvasContext:c.getContext('2d'),viewport}).promise;
+const b=await new Promise(resolve=>c.toBlob(resolve,'image/png'));
+downloadBlob(b,`page-${i}.png`);
+}
+output('PDF pages converted. Your browser may ask permission for multiple downloads.');
+}catch(e){output('Unable to convert this PDF.');}
+}
+async function imagesToPDF(){
+const fs=[...document.getElementById('imgfiles').files];
+if(!fs.length)return output('Choose at least one image.');
+try{
+const {jsPDF}=window.jspdf;let pdf=new jsPDF();
+for(let i=0;i<fs.length;i++){
+let data=await new Promise((resolve,reject)=>{
+let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(fs[i]);
+});
+let img=new Image();img.src=data;await img.decode();
+let w=190,h=img.height*190/img.width;
+if(i)pdf.addPage();
+pdf.addImage(data,fs[i].type==='image/png'?'PNG':'JPEG',10,10,Math.min(190,w),Math.min(270,h));
+}
+pdf.save('toolora-images.pdf');
+}catch(e){output('Unable to create PDF. Try JPG or PNG images.');}
+}
+function convertLength(){
+const factors={m:1,km:1000,cm:.01,mi:1609.344,ft:.3048};
+let x=val('value'),a=document.getElementById('from').value,b=document.getElementById('to').value;
+output(`${x} ${a} = ${(x*factors[a]/factors[b]).toFixed(6)} ${b}`);
+}
+function convertTemp(){
+let x=val('temp'),a=document.getElementById('tf').value,b=document.getElementById('tt').value;
+let c=a==='C'?x:a==='F'?(x-32)*5/9:x-273.15;
+let v=b==='C'?c:b==='F'?c*9/5+32:c+273.15;
+output(`${v.toFixed(2)} °${b}`);
+}
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
